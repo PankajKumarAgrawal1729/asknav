@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AskNav - ChatGPT Conversation Navigator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧭 AskNav</h1>
+            <p>Navigate your ChatGPT conversations</p>
+             <div class="bottom-bar">
+                <div class="stats">
+                    <span id="messageCount">0</span> prompts • <span id="conversationCount">0</span> conversations
+                </div>
+                <button id="feedbackBtn" class="feedback-btn">💬 Feedback</button>
+            </div>
+        </header>
+        
+        <main>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search your prompts..." />
+            </div>
+            
+            <div class="tab-content" id="tabContent">
+                    <div class="no-messages" id="noMessages">
+                        <div class="empty-state">
+                            <h3>No conversations found</h3>
+                            <p>Start a conversation in ChatGPT to see your prompts here.</p>
+                            <button id="refreshBtn" class="refresh-btn">Refresh</button>
+                        </div>
+                    </div>
+                    
+                    <div class="messages-container" id="messagesContainer" style="display: none;">
+                        <div class="messages-list" id="messagesList">
+                            <!-- Messages will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

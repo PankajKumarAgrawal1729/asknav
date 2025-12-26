@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "AskNav",
+  "version": "1.0.0",
+  "description": "Navigate through your ChatGPT conversation history with ease",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "action": {
+    "default_title": "Open AskNav",
+    "default_icon": "images/logo.svg",
+    "default_popup": "popup/index.html"
+  },
+  "icons": {
+    "16": "images/logo.svg",
+    "32": "images/logo.svg",
+    "48": "images/logo.svg",
+    "128": "images/logo.svg"
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+   "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["scripts/injected.js"],
+      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"]
+    }
+  ]
+}
