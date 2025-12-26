@@ -299,3 +299,62 @@ footer {
         text-align: center;
     }
 }
+
+/* Non-ChatGPT message styling */
+.non-chatgpt-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 20px;
+}
+
+.non-chatgpt-message .message-content {
+    text-align: center;
+    max-width: 280px;
+}
+
+.non-chatgpt-message .icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.non-chatgpt-message h3 {
+    color: #f3f4f6;
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.non-chatgpt-message p {
+    color: #9ca3af;
+    margin: 0 0 20px 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.non-chatgpt-message a {
+    color: #10b981;
+    text-decoration: none;
+}
+
+.non-chatgpt-message a:hover {
+    text-decoration: underline;
+}
+
+.open-chatgpt-btn {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.open-chatgpt-btn:hover {
+    background: #059669;
+    transform: translateY(-1px);
+}

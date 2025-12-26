@@ -7,7 +7,7 @@ class AskNavApp {
 
     init() {
         this.bindEvents();
-        this.loadMessages();
+        this.checkCurrentTab();
         this.setupMessageListener(); // Re-enable for conversation switching
     }
 
@@ -32,9 +32,79 @@ class AskNavApp {
         // Feedback button opens GitHub issues
         document.getElementById('feedbackBtn').addEventListener('click', () => {
             chrome.tabs.create({
-                url: 'https://github.com/pankaj-13162/AskNav/issues'
+                url: 'https://github.com/PankajKumarAgrawal1729/asknav/issues/new'
             });
         });
+    }
+
+    checkCurrentTab() {
+        // Get current active tab to check if it's ChatGPT
+        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+            const currentTab = tabs[0];
+            const isChatGPTTab = this.isChatGPTUrl(currentTab.url);
+            
+            if (isChatGPTTab) {
+                // Show normal interface for ChatGPT tabs
+                this.showChatGPTInterface();
+                this.loadMessages();
+            } else {
+                // Show message for non-ChatGPT tabs
+                this.showNonChatGPTMessage();
+            }
+        });
+    }
+
+    isChatGPTUrl(url) {
+        if (!url) return false;
+        return url.includes('chat.openai.com') || url.includes('chatgpt.com');
+    }
+
+    showChatGPTInterface() {
+        // Show the search and normal interface elements
+        document.querySelector('.search-container').style.display = 'block';
+        document.getElementById('tabContent').style.display = 'block';
+        document.querySelector('.bottom-bar .stats').style.display = 'block';
+        // Hide non-ChatGPT message if it exists
+        const nonChatGPTMsg = document.getElementById('nonChatGPTMessage');
+        if (nonChatGPTMsg) {
+            nonChatGPTMsg.style.display = 'none';
+        }
+    }
+
+    showNonChatGPTMessage() {
+        // Hide search and normal interface
+        document.querySelector('.search-container').style.display = 'none';
+        document.getElementById('tabContent').style.display = 'none';
+        document.querySelector('.bottom-bar .stats').style.display = 'none';
+        
+        // Create or show non-ChatGPT message
+        let nonChatGPTMsg = document.getElementById('nonChatGPTMessage');
+        if (!nonChatGPTMsg) {
+            nonChatGPTMsg = document.createElement('div');
+            nonChatGPTMsg.id = 'nonChatGPTMessage';
+            nonChatGPTMsg.className = 'non-chatgpt-message';
+            nonChatGPTMsg.innerHTML = `
+                <div class="message-content">
+                    <div class="icon">🤖</div>
+                    <h3>Not on ChatGPT</h3>
+                    <p>AskNav only works on ChatGPT pages. Please visit <a href="#" id="openChatGPT">ChatGPT</a> to see your conversation history.</p>
+                    <button id="openChatGPTBtn" class="open-chatgpt-btn">Open ChatGPT</button>
+                </div>
+            `;
+            document.querySelector('main').appendChild(nonChatGPTMsg);
+            
+            // Add click handlers for ChatGPT links
+            nonChatGPTMsg.querySelector('#openChatGPT').addEventListener('click', (e) => {
+                e.preventDefault();
+                chrome.tabs.create({ url: 'https://chatgpt.com' });
+            });
+            
+            nonChatGPTMsg.querySelector('#openChatGPTBtn').addEventListener('click', () => {
+                chrome.tabs.create({ url: 'https://chatgpt.com' });
+            });
+        } else {
+            nonChatGPTMsg.style.display = 'block';
+        }
     }
 
     setupMessageListener() {
@@ -48,6 +118,17 @@ class AskNavApp {
                     title: message.conversationTitle || 'New Conversation'
                 };
                 this.filterAndDisplayMessages();
+            }
+        });
+
+        // Listen for tab changes to update interface
+        chrome.tabs.onActivated.addListener(() => {
+            this.checkCurrentTab();
+        });
+        
+        chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+            if (changeInfo.url) {
+                this.checkCurrentTab();
             }
         });
     }
